@@ -1250,8 +1250,9 @@ window.onerror=function(m,src,l,c){ ERRS.push(m+' @'+l+':'+c); };
 window.addEventListener('unhandledrejection',e=>ERRS.push('promise: '+(e.reason&&e.reason.message)));
 (function(){
   const q=location.search;
-  if(q.indexOf('selftest')>=0){ try{ selfTest(); }catch(e){ const pre=document.createElement('pre'); pre.id='testout'; pre.textContent='RESULT CRASH '+e.message+'\n'+e.stack; document.body.appendChild(pre); } }
-  else if(q.indexOf('demo')>=0){ try{ seedDemo(); render();
+  const hasData=!!localStorage.getItem(KEY);
+  if(q.indexOf('selftest')>=0 && !hasData){ try{ selfTest(); }catch(e){ const pre=document.createElement('pre'); pre.id='testout'; pre.textContent='RESULT CRASH '+e.message+'\n'+e.stack; document.body.appendChild(pre); } }
+  else if(q.indexOf('demo')>=0 && !hasData){ try{ seedDemo(); render();
       const sc=new URLSearchParams(location.search).get('screen');
       if(sc==='lock'){ startFocus('فيزياء',null,45,'حل مسائل الكثافة'); FS.left=27*60; FS.strict=false; render(); paintTimer(); }
       if(sc==='review'){ REVIEW={queue:S.cards.map(c=>c.id),idx:0,show:false}; render(); }
