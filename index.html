@@ -1122,6 +1122,10 @@ setTimeout(checkLessons,1200);
 window.addEventListener('beforeunload',function(e){
   if(FS&&FS.strict&&FS.left>0){ e.preventDefault(); e.returnValue=''; return ''; }
 });
+window.addEventListener('hashchange',function(){
+  const h=(location.hash||'').replace('#','');
+  if(ROUTES.includes(h)&&h!==route){ route=h; sheetName=null; render(); }
+});
 window.addEventListener('popstate',function(){
   if(FS&&FS.strict&&FS.left>0){ history.pushState({lock:1},''); toast('الوضع الصارم شغال'); }
 });
